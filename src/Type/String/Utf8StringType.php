@@ -14,7 +14,7 @@ class Utf8StringType extends \Consistence\ObjectPrototype
 
 	public static function length(string $string): int
 	{
-		return strlen(utf8_decode($string));
+		return (int) preg_match_all('~[^\x80-\xBF]~', $string); // counts all bytes except UTF-8 continuation bytes
 	}
 
 }
